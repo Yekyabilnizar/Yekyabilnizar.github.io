@@ -15,12 +15,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F5F7FB;--bg2:#EAF0FF;--card:rgba(255,255,255,.82);--solid:#fff;--ink:#16243B;--mut:#62728A;--line:#E3E9F3;--pri:#2F5BEA;--pri2:#6C8CFF;--soft:#E8EEFF;--chip:#EFF3FA;--sh:0 10px 30px -12px rgba(30,58,138,.18)}
+:root[data-theme=dark] body{background:radial-gradient(900px 520px at 88% -5%,rgba(108,140,255,.25),transparent 60%),radial-gradient(800px 560px at -8% 35%,rgba(34,197,190,.12),transparent 60%),radial-gradient(900px 600px at 105% 65%,rgba(167,139,250,.16),transparent 60%),linear-gradient(180deg,#1F2B40,#1A2438);background-attachment:fixed}
+:root[data-theme=dark] body>main::before{background-image:radial-gradient(rgba(180,198,255,.10) 1.2px,transparent 1.3px)}
 :root[data-theme=dark]{--bg:#1B2536;--bg2:#222F47;--card:rgba(38,51,75,.78);--solid:#26334B;--ink:#EAF0FA;--mut:#A9B8CE;--line:#364563;--pri:#8FAAFF;--pri2:#B4C6FF;--soft:#2B3A5A;--chip:#2D3C5B;--sh:0 10px 30px -12px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;font-size:16.5px;background:var(--bg);position:relative;overflow-x:hidden}
+body{margin:0;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;font-size:16.5px;background:radial-gradient(900px 520px at 88% -5%,rgba(108,140,255,.30),transparent 60%),radial-gradient(800px 560px at -8% 30%,rgba(34,197,190,.16),transparent 60%),radial-gradient(900px 600px at 105% 62%,rgba(167,139,250,.20),transparent 60%),radial-gradient(800px 520px at 0% 95%,rgba(108,140,255,.22),transparent 60%),linear-gradient(180deg,#F3F6FD,#EAF0FC 55%,#F1F4FB);background-attachment:fixed;position:relative;overflow-x:hidden}
+body>main::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(47,91,234,.13) 1.2px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
 body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:float 16s ease-in-out infinite}
-body::before{width:480px;height:480px;background:var(--bg2);top:-120px;right:-100px}
-body::after{width:420px;height:420px;background:color-mix(in srgb,var(--pri2) 22%,transparent);bottom:-140px;left:-120px;animation-delay:-8s}
+body::before{width:420px;height:420px;background:rgba(108,140,255,.35);top:12%;right:-120px}
+body::after{width:420px;height:420px;background:rgba(34,197,190,.22);top:48%;left:-140px;animation-delay:-8s}
 @keyframes float{50%{transform:translate(24px,-28px) scale(1.06)}}
 html[data-lang=id] [lang=en],html[data-lang=en] [lang=id]{display:none}
 a{color:var(--pri)}
@@ -56,14 +59,16 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pri),var(--pri2))
 .avatar span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:68px;font-weight:800;letter-spacing:-2px}
 @keyframes morph{50%{border-radius:58% 42% 40% 60%/55% 60% 40% 45%;transform:rotate(6deg)}}
 section{padding:44px 0 6px}
+#product{padding-top:20px}
 .sec-h{margin:0 0 22px}
 .sec-h small{display:block;color:var(--pri);font-weight:700;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
 h2{font-size:clamp(24px,3.4vw,30px);margin:0;letter-spacing:-.5px;font-weight:800}
 .card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pri) 40%,var(--line))}
-.product{display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 10%,var(--solid)),var(--card))}
-.product h3{margin:0 0 6px;font-size:23px}
-.product p{margin:0 0 10px}
+.product{display:grid;grid-template-columns:1fr auto;gap:12px 22px;align-items:center;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 10%,var(--solid)),var(--card))}
+.product h3{margin:0 0 4px;font-size:17px}
+.product p{margin:0 0 6px;font-size:14.5px;color:var(--mut);line-height:1.55}
+.product .btn{padding:8px 16px;font-size:14px}
 .pill{display:inline-block;font-size:12px;font-weight:700;color:var(--pri);background:var(--soft);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{background:var(--chip);color:var(--mut);font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px}
@@ -125,11 +130,11 @@ footer h2{margin-bottom:6px}
 </div>
 
 <section id="product">
-<div class="sec-h rv"><small><span lang="id">Produk</span><span lang="en">Product</span></small><h2><span lang="id">Produk yang saya bangun</span><span lang="en">What I've built</span></h2></div>
+<div class="sec-h rv"><h2 style="font-size:22px"><span lang="id">Produk</span><span lang="en">Product</span></h2></div>
 <div class="card product rv">
 <div>
 <h3>GetComput.com<span class="pill"><span lang="id">Aktif</span><span lang="en">Live</span></span></h3>
-<p><span lang="id">Situs belajar statistika dwibahasa (Indonesia dan Inggris) dengan 52 kalkulator interaktif untuk rancangan percobaan dan regresi, serta 62 modul belajar lengkap dengan rumus, contoh hitung, dan FAQ. Hasil dapat diunduh ke Excel.</span><span lang="en">A bilingual (Indonesian and English) statistics learning site with 52 interactive calculators for experimental design and regression, plus 62 learning modules with formulas, worked examples, and FAQs. Results can be exported to Excel.</span></p>
+<p><span lang="id">Situs belajar statistika dwibahasa dengan 52 kalkulator interaktif dan 62 modul belajar (rumus, contoh hitung, FAQ).</span><span lang="en">A bilingual statistics learning site with 52 interactive calculators and 62 learning modules (formulas, worked examples, FAQs).</span></p>
 <div class="tags"><span class="tag">Python</span><span class="tag">Starlette</span><span class="tag">Jinja2</span><span class="tag">NumPy · SciPy · pandas</span><span class="tag">KaTeX</span><span class="tag">Docker · Render</span></div>
 </div>
 <div><a class="btn pri" href="https://getcomput.com" target="_blank" rel="noopener"><span lang="id">Buka situs</span><span lang="en">Visit site</span> ↗</a></div>
